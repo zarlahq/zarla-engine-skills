@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- STARTER inner page: copy it once per service or area page and rename it (ceramic-coating.html,
+     charlotte-ceramic-coating.html). Keep pages at the top level of the site so these relative links work.
+     Every text wrapped in double square brackets is a placeholder (check_site.py refuses any page that still has one). -->
+<title>[[Service in Town | Business Name]]</title>
+<meta name="description" content="[[One or two plain sentences about this service, who it is for, and where.]]">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[[Service in Town | Business Name]]">
+<meta property="og:image" content="images/share.jpg">
+<script>document.documentElement.className+=' js';</script>
+<!-- Zarla visit counting: the exact visit_counting_recipe, same as on every page. -->
+<script defer src="/api/site.js" data-site="SITE_TOKEN"></script>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav nav-solid">
+  <a class="nav-logo" href="index.html">[[Business Name]]</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#offer">Services</a>
+    <a href="index.html#story">About</a>
+    <a href="index.html#visit">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-main" href="#enquire">[[Get a quote]]</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">[[Service &middot; Town]]</p>
+      <h1>[[The service, said plainly, with the place.]]</h1>
+      <p class="sub">[[Who it is for and the one result they want.]]</p>
+      <p><a class="btn btn-main" href="#enquire">[[Get a quote]]</a> <a class="btn btn-ghost" href="tel:[[+10000000000]]">[[Call (000) 000-0000]]</a></p>
+    </div>
+    <img src="media/hero-still-d.webp" width="1280" height="720" alt="[[Describe what the image shows]]">
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>[[What's included]]</h2>
+    <p>[[Real words about this service from the owner: what is done, how long it takes, what makes it different. No invented numbers or claims.]]</p>
+    <ul>
+      <li>[[Included item]]</li>
+      <li>[[Included item]]</li>
+      <li>[[Included item]]</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block block-soft">
+  <div class="wrap narrow">
+    <h2>[[How it works]]</h2>
+    <ol class="steps">
+      <li><h3>[[Step one]]</h3><p>[[What happens.]]</p></li>
+      <li><h3>[[Step two]]</h3><p>[[What happens.]]</p></li>
+      <li><h3>[[Step three]]</h3><p>[[What happens.]]</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Proof: only real reviews, photos and facts the owner gave. Delete this section if there are none yet. -->
+<section class="block">
+  <div class="wrap narrow">
+    <h2>[[What customers say]]</h2>
+    <blockquote class="review"><p>[[A real review, pasted by the owner.]]</p><footer>[[First name, area]]</footer></blockquote>
+  </div>
+</section>
+
+<!-- FAQ: real customer questions with true answers, each a heading with a short answer. -->
+<section class="block block-soft">
+  <div class="wrap narrow faq">
+    <h2>[[Questions about this service]]</h2>
+    <h3>[[A question customers really ask?]]</h3>
+    <p>[[The true, short answer.]]</p>
+    <h3>[[Another real question?]]</h3>
+    <p>[[The true, short answer.]]</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap narrow">
+    <h2>[[Areas we serve]]</h2>
+    <p>[[Towns served, in words. Link the ones that have their own area page.]]</p>
+  </div>
+</section>
+
+<!-- Same Zarla form as the home page; source_page = this page's own path. -->
+<section class="block block-dark" id="enquire" data-nav-dark>
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Enquire</p>
+      <h2>[[Ask for a quote for this service.]]</h2>
+      <p>[[What happens next, in one or two honest sentences.]]</p>
+    </div>
+    <form class="form" action="/api/leads" method="post">
+      <input type="hidden" name="public_token" value="SITE_TOKEN">
+      <input type="hidden" name="source_page" value="/[[this-page]].html">
+      <input type="hidden" name="visitor_id">
+      <input type="hidden" name="thank_you_page" value="/thank-you.html">
+      <input type="hidden" name="service" value="[[Service name]]">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Message<textarea name="message" rows="4"></textarea></label>
+      <button class="btn btn-main" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <nav class="foot-links" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="[[service-page]].html">[[Service]]</a>
+  </nav>
+  <p>&copy; 2026 [[Business Name]] &middot; <a href="tel:[[+10000000000]]">[[(000) 000-0000]]</a></p>
+</footer>
+
+<script src="js/scroll-film.js" defer></script>
+</body>
+</html>

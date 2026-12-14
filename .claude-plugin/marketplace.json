@@ -1,0 +1,15 @@
+{
+  "name": "zarla-engine",
+  "description": "Free Claude Skills from Zarla Engine for building websites that don't look AI-made.",
+  "owner": {
+    "name": "Zarla",
+    "url": "https://www.zarla.com/engine"
+  },
+  "plugins": [
+    {
+      "name": "website-skills",
+      "source": "./",
+      "description": "Website skills for Claude from Zarla Engine: a full 3D scroll-film site builder, a guided local service website with a drone-video hero, and an editorial luxury look. Free."
+    }
+  ]
+}

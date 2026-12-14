@@ -1,0 +1,120 @@
+/* STARTER STYLES. Replace the look completely for each brand (colours, type, spacing, layout).
+   Keep the parts marked MECHANICS: they make the films work and the site readable with motion off. */
+
+:root{
+  --ink:#111111; --paper:#f6f3ee; --muted:#6b665f; --accent:#c8553d;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman",serif;
+  --gut:clamp(20px,5vw,64px); --r:18px; --nav-h:72px; --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(2.6rem,7vw,6.5rem)} h2{font-size:clamp(2rem,4.5vw,4rem)} h3{font-size:1.4rem}
+.eyebrow{font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+.sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:36ch}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:200}.skip:focus{left:8px}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;border:0;font:600 .95rem var(--sans);text-decoration:none;cursor:pointer}
+.btn-main{background:var(--accent);color:#fff}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:24px;padding:0 var(--gut);transition:color .3s}
+.nav-logo{font:400 1.4rem var(--serif);text-decoration:none;margin-right:auto}
+.nav-links{display:flex;gap:22px}.nav-links a{text-decoration:none;font-weight:500}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-dark .nav,.in-cover .nav{color:#fff}
+.motion-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 .8rem var(--sans);cursor:pointer;opacity:.8}
+.motion-btn .dot{width:8px;height:8px;border-radius:50%;background:#999}
+.motion .motion-btn .dot{background:var(--accent)}
+.motion-btn .lbl-on,.motion .motion-btn .lbl-off{display:none}.motion .motion-btn .lbl-on{display:inline}
+.menu-btn{display:none}
+@media (max-width:767px){
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;padding:20px var(--gut);background:var(--paper);color:var(--ink)}
+  .nav.open .nav-links{display:flex}
+  .menu-btn{display:grid;gap:6px;width:42px;height:42px;place-content:center;border:0;background:transparent;color:inherit;cursor:pointer}
+  .menu-btn span{display:block;width:22px;height:2px;background:currentColor}
+  .motion-btn .lbl-on,.motion-btn .lbl-off,.motion .motion-btn .lbl-on{display:none}
+  .nav-actions .btn{display:none}
+}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
+.progress span{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+
+/* plain sections */
+.block{padding:clamp(72px,11vw,150px) var(--gut)}
+.block-dark{background:var(--ink);color:var(--paper)} .block-dark .eyebrow{color:#b9b2a8}
+.wrap{max-width:1180px;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:767px){.two,.grid{grid-template-columns:1fr}}
+
+/* form */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+.form .full,.form button{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit}
+@media (max-width:767px){.form{grid-template-columns:1fr}}
+
+.foot{padding:40px var(--gut);font-size:.9rem;color:var(--muted)}
+.disclaimer{max-width:70ch}
+
+/* inner pages (service.html) */
+.btn-ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.page-hero{padding:clamp(48px,8vw,110px) var(--gut) clamp(40px,6vw,80px)}
+.page-hero img{width:100%;border-radius:var(--r)}
+.page-hero .btn{margin:8px 8px 0 0}
+.block-soft{background:#ece7df}
+.narrow{max-width:780px}
+.steps{list-style:none;padding:0;display:grid;gap:22px;counter-reset:s}
+.steps li{counter-increment:s;padding-left:52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700}
+.review{margin:0;padding:24px 28px;border-left:3px solid var(--accent);background:#fff;border-radius:0 var(--r) var(--r) 0}
+.review footer{margin-top:10px;font-weight:600;color:var(--muted)}
+.faq h3{margin-top:1.6em}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}
+
+/* ===================== MECHANICS: films ===================== */
+.ch{position:relative}
+.film-sticky,.pin{position:relative;overflow:hidden}
+.film canvas,.film-poster,.film-meter,.scroll-line,.scrim,.loader{display:none}
+
+/* motion OFF (or no JavaScript): a normal readable page with one still per film */
+html:not(.motion) .nav{position:sticky;background:var(--paper);color:var(--ink)}
+html:not(.motion) .film{padding:clamp(56px,8vw,110px) var(--gut)}
+html:not(.motion) .film-sticky{max-width:1180px;margin:0 auto;display:grid;gap:28px}
+html:not(.motion) .film-still img{width:100%;border-radius:var(--r)}
+html:not(.motion) .caps{display:grid;gap:28px}
+
+/* motion ON */
+.motion .film-sticky,.motion .pin{position:sticky;top:0;height:100vh;height:100lvh}
+.motion .film canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.motion .film-poster{display:block;position:absolute;inset:0;z-index:2;transition:opacity .25s ease}
+.motion .film-poster img{width:100%;height:100%;object-fit:cover}
+.motion .film.live .film-poster{opacity:0;pointer-events:none}
+.motion .film-still{display:none}
+.motion [data-range]{opacity:0;pointer-events:none;transition:opacity .6s ease,transform .8s var(--ease)}
+.motion [data-range].on{opacity:1;pointer-events:auto}
+.motion .scrim{display:block;position:absolute;inset:0;z-index:3;pointer-events:none!important;background:linear-gradient(to top,rgba(8,8,10,.7),rgba(8,8,10,.2) 50%,transparent 75%)}
+.motion .caps{position:absolute;z-index:4;left:var(--gut);right:var(--gut);bottom:clamp(56px,10vh,110px);height:0;color:#fff}
+.motion .caps .eyebrow{color:rgba(255,255,255,.85)}
+.motion .cap{position:absolute;left:0;bottom:0;width:min(760px,64vw)}
+.motion .cap>*{transform:translateY(32px);opacity:0;transition:transform .9s var(--ease),opacity .6s ease}
+.motion .cap.on>*{transform:none;opacity:1}
+.motion .cap.on>*:nth-child(2){transition-delay:.06s}.motion .cap.on>*:nth-child(3){transition-delay:.12s}
+@media (max-width:767px){.motion .cap{width:100%}}
+.motion .cover-title{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--gut);color:#fff}
+.motion .cover-title .eyebrow{color:rgba(255,255,255,.85)}
+.motion .cover-title>*{transform:translateY(36px);opacity:0;transition:transform 1.1s var(--ease),opacity .8s ease}
+.motion .cover-title.on>*{transform:none;opacity:1}
+.motion .scroll-line{display:block;position:absolute;z-index:4;left:50%;bottom:28px;width:1.5px;height:64px;background:rgba(255,255,255,.3);overflow:hidden}
+.motion .film-meter{display:block;position:absolute;z-index:6;left:var(--gut);bottom:26px;width:160px;height:2px;background:rgba(255,255,255,.25)}
+.motion .film-meter span{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.motion .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:90;background:var(--ink);color:var(--paper);transition:opacity .7s ease .1s,visibility 0s linear .8s}
+.motion .loader.done{opacity:0;visibility:hidden}
+.loader-mark{font:400 2rem var(--serif);margin:0 0 18px}
+.loader-bar{width:180px;height:2px;background:rgba(255,255,255,.2)}.loader-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+/* Scroll length per film: about 100vh per 2 to 3 seconds of film feels right. */
+.motion .ch-cover{height:480vh;background:#111}
+.motion .ch-film2{height:520vh;background:#e9e4dc}

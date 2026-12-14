@@ -1,0 +1,101 @@
+<p align="center">
+  <a href="https://www.zarla.com/engine?utm_source=github&utm_medium=skills-repo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/zarla-wordmark-dark.png" />
+      <img src="assets/zarla-wordmark.png" alt="Zarla" width="160" />
+    </picture>
+  </a>
+</p>
+
+# Zarla Engine Skills
+
+**Free Claude Skills for building websites that don't look AI-made.**
+
+A skill teaches Claude one thing a good web designer knows: a way of building, a look, a layout. Add a skill once and Claude uses it whenever you ask for that kind of website.
+
+Made by the team behind [Zarla Engine](https://www.zarla.com/engine?utm_source=github&utm_medium=skills-repo), which puts a website you made in Claude live.
+
+## The skills
+
+### Zarla 3D Site Builder
+
+![The first screen of an example website for a made-up architecture studio: a model of a hillside house on a table](assets/zarla-3d-site-builder.jpg)
+<sub>An example site for a made-up architecture studio. The model house turns into the real one as you scroll.</sub>
+
+[`zarla-3d-site-builder`](skills/zarla-3d-site-builder/SKILL.md) builds a whole business website in one Claude chat, with films that play frame by frame as the visitor scrolls. Claude looks at who shows up for the business's main search, plans the pages, shows you desktop and phone mock-ups, makes the films, builds the site, and sends it to Zarla when you say "push it to Zarla".
+
+You need two connectors in Claude: Zarla Engine, and Higgsfield for the films (or bring films you already have). Claude's Free plan allows one custom connector, and this skill uses two. Claude checks all of this at the start and tells you how to fix anything missing.
+
+### Local service website with a drone hero
+
+![The first screen of an example website for a made-up roofing company: an aerial view of a house with a new roof, a headline and a free inspection form](assets/local-service-website-drone-hero.jpg)
+<sub>Seattle Ridge Roofing, an example site for a made-up roofing company. The aerial video behind the headline plays slowly as the page opens.</sub>
+
+[`local-service-website-drone-hero`](skills/local-service-website-drone-hero/SKILL.md) takes a local service business (a roofer, plumber, landscaper, cleaner, dentist or salon) from nothing to a finished website, one step at a time: competitor research, the look, a page plan, photos and video, mock-ups on desktop and phone, the build, then a private preview. The home page opens on a slow aerial video, and every page has full-width photos. It comes with the stylesheet and eight example pages from a site built for a made-up roofing company.
+
+It works best with the Zarla Engine connector, which gives Claude search data for the research and the private preview link. Without it, Claude researches in a browser and hands you the files.
+
+### Editorial luxury website
+
+![The first screen of an example website for a made-up interior designer: a bright living room with a curved sofa and an open stair](assets/editorial-luxury-website.jpg)
+<sub>Hollis Reed Interiors, an example site for a made-up interior designer. This skill is the style it was built in.</sub>
+
+[`editorial-luxury-website`](skills/editorial-luxury-website/SKILL.md) designs a site like a print magazine: white background, edge-to-edge photos that touch, thin serif capitals, slow reveals. For interior designers, architects, builders, boutique hotels, florists and salons. It needs no connector, and the site it makes runs wherever you host it.
+
+## Install
+
+### Claude (web or desktop app)
+
+1. Download the skill's zip from the [latest release](../../releases/latest). Keep it zipped.
+2. In Claude, open **Customize**, then **Skills**. Press **+**, then **Create skill**, then **Upload a skill**, and choose the zip.
+3. Switch the skill on.
+
+Skills need **Code execution and file creation** switched on (Settings, then Capabilities). On a Team or Enterprise plan, an organization owner may need to allow skills first.
+
+To add all the skills without downloading anything: open **Customize**, then **Plugins**, press **Add**, then **Add marketplace**, and enter `zarlahq/zarla-engine-skills`.
+
+### Claude Code
+
+```
+/plugin marketplace add zarlahq/zarla-engine-skills
+/plugin install website-skills@zarla-engine
+```
+
+Or copy a folder from [`skills/`](skills) into `~/.claude/skills/`.
+
+### Other AI coding tools
+
+```
+npx skills add zarlahq/zarla-engine-skills
+```
+
+Each skill is one folder with a plain `SKILL.md` inside, in the open [Agent Skills](https://agentskills.io) format.
+
+## Try it
+
+Start a new chat and ask in your own words.
+
+- "Use the Zarla 3D Site Builder skill. Build a 3D scroll website for [business], a [what they do] in [town]. The main search is "[what customers type]"."
+- "Build a website for my roofing company in [town]. Start with the competitor research."
+- "Design a website for an interior design studio in Denver. Quiet and editorial."
+- "Here are 12 photos of my florist shop. Show me a home page mock-up first."
+
+Claude shows you mock-ups first and builds the rest once you say yes.
+
+## Put it live with Zarla Engine
+
+Build your site in Claude. Put it live on Zarla.
+
+1. Connect. Add Zarla Engine to Claude.
+2. Send. Ask Claude to send your site for a private test.
+3. Go live. Sign in to Zarla and press Go live.
+
+[Zarla Engine](https://www.zarla.com/engine?utm_source=github&utm_medium=skills-repo) gives the site hosting, your own domain with HTTPS, contact forms that email you each enquiry, and visit counts. Free to test, build, and preview your website. You only pay if you choose to go live.
+
+## Licence
+
+[MIT](LICENSE): use the skills, change them and share them, in personal and client work. The Zarla name and logo are not part of the licence.
+
+Claude is a trademark of Anthropic. This repository is made by Zarla and is not affiliated with or endorsed by Anthropic or Higgsfield.
+
+Questions: hello@zarla.com

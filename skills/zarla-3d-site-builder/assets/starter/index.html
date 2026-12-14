@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- STARTER: a working skeleton, not a design. Every text wrapped in double square brackets is a placeholder: replace all of them
+     (check_site.py refuses any page that still has one). Restyle everything for the brand; keep the mechanics
+     (film sections, data-range captions, the motion switch, real HTML text, Zarla's two recipes). -->
+<title>[[Business Name | What it does in Town]]</title>
+<meta name="description" content="[[One or two plain sentences: what the business does, for whom, and where.]]">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[[Business Name | What it does in Town]]">
+<meta property="og:description" content="[[One or two plain sentences about the business.]]">
+<meta property="og:image" content="images/share.jpg">
+<!-- Motion on unless the visitor asked their device for reduced motion, or switched it off here. -->
+<script>(function(){var d=document.documentElement,p=null;d.className+=' js in-cover';try{p=localStorage.getItem('site-motion')}catch(e){}var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(p==='on'||(p!=='off'&&!rm))d.className+=' motion';})();</script>
+<!-- Zarla visit counting: replace this line with the exact visit_counting_recipe from Zarla (it carries the site's own token). -->
+<script defer src="/api/site.js" data-site="SITE_TOKEN"></script>
+<link rel="stylesheet" href="css/site.css">
+<!-- Business facts as structured data: only facts the person gave and the page shows. No ratings, no reviews, no site URL. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "[[Business Name]]",
+  "description": "[[What the business does.]]",
+  "telephone": "[[+1-000-000-0000]]",
+  "address": {"@type": "PostalAddress", "streetAddress": "[[1 Main St]]", "addressLocality": "[[Town]]", "addressRegion": "[[ST]]", "postalCode": "[[00000]]", "addressCountry": "US"}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" aria-hidden="true"><div class="loader-inner"><p class="loader-mark">[[Business Name]]</p><div class="loader-bar"><span></span></div></div></div>
+
+<header class="nav">
+  <a class="nav-logo" href="#top">[[Business Name]]</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#story">Story</a>
+    <a href="#offer">What we do</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="motion-btn" type="button" aria-label="Animation on or off"><span class="dot"></span><span class="lbl-on">Motion on</span><span class="lbl-off">Motion off</span></button>
+    <a class="btn btn-main" href="#enquire">Get a quote</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<main id="main">
+
+<!-- FILM 1 / COVER. data-film must match a name packed with pack_frames.py.
+     Height in CSS (.ch-cover) sets how much scrolling the film takes. -->
+<section class="film ch ch-cover" id="top" data-film="hero" data-cover data-bg="#111111" aria-labelledby="cover-title">
+  <div class="film-sticky">
+    <picture class="film-poster">
+      <source media="(max-width: 767px)" srcset="media/hero-m-poster.webp">
+      <img src="media/hero-d-poster.webp" width="1920" height="1080" alt="[[Describe the first frame]]" fetchpriority="high">
+    </picture>
+    <picture class="film-still">
+      <source media="(max-width: 767px)" srcset="media/hero-still-m.webp">
+      <img src="media/hero-still-d.webp" width="1920" height="1080" alt="[[Describe the still frame]]" loading="lazy">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="scrim" data-range="0.7,1" aria-hidden="true"></div>
+    <div class="cover-title" data-range="0.72,1">
+      <p class="eyebrow">[[Business Name &middot; Town]]</p>
+      <h1 id="cover-title">[[One confident line about what they do.]]</h1>
+      <p class="sub">[[A short sentence that says who it is for and where.]]</p>
+    </div>
+    <div class="scroll-line" data-fadeout="0.05" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- Plain section: real words for people and for search. -->
+<section class="block" id="story">
+  <div class="wrap">
+    <p class="eyebrow">Our story</p>
+    <h2>[[A heading that says something true about the business.]]</h2>
+    <p>[[Two or three sentences in the owner's own facts. Never invent history, awards or numbers.]]</p>
+  </div>
+</section>
+
+<!-- FILM 2 with captions that appear over set parts of the scroll (data-range="start,end", 0 to 1). -->
+<section class="film ch ch-film2" id="offer" data-film="reveal" data-expand data-bg="#e9e4dc" aria-labelledby="offer-title">
+  <div class="film-sticky">
+    <picture class="film-poster">
+      <source media="(max-width: 767px)" srcset="media/reveal-m-poster.webp">
+      <img src="media/reveal-d-poster.webp" width="1920" height="1080" alt="[[Describe the first frame]]" loading="lazy">
+    </picture>
+    <picture class="film-still">
+      <source media="(max-width: 767px)" srcset="media/reveal-still-m.webp">
+      <img src="media/reveal-still-d.webp" width="1920" height="1080" alt="[[Describe the still frame]]" loading="lazy">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="caps">
+      <div class="cap" data-range="0.08,0.45">
+        <p class="eyebrow">What we do</p>
+        <h2 id="offer-title">[[First idea, tied to what the film shows here.]]</h2>
+      </div>
+      <div class="cap" data-range="0.5,0.95">
+        <p class="eyebrow">How it feels</p>
+        <h2>[[Second idea, as the film finishes its change.]]</h2>
+        <p class="sub">[[One supporting sentence.]]</p>
+      </div>
+    </div>
+    <div class="film-meter" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap grid">
+    <article><h3>[[Service one]]</h3><p>[[Plain words about this service.]]</p></article>
+    <article><h3>[[Service two]]</h3><p>[[Plain words about this service.]]</p></article>
+    <article><h3>[[Service three]]</h3><p>[[Plain words about this service.]]</p></article>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM: replace with Zarla's form_recipe. Keep action, method and the three hidden fields;
+     set source_page to this page's path; name the thank-you page; add the fields this business needs. -->
+<section class="block block-dark" id="enquire" data-nav-dark>
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Enquire</p>
+      <h2>[[Tell us about your project.]]</h2>
+      <p>[[What happens next, in one or two honest sentences.]]</p>
+    </div>
+    <form class="form" action="/api/leads" method="post">
+      <input type="hidden" name="public_token" value="SITE_TOKEN">
+      <input type="hidden" name="source_page" value="/">
+      <input type="hidden" name="visitor_id">
+      <input type="hidden" name="thank_you_page" value="/thank-you.html">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>What do you need?<select name="service"><option>[[Option one]]</option><option>[[Option two]]</option><option>Something else</option></select></label>
+      <label class="full">Message<textarea name="message" rows="4"></textarea></label>
+      <button class="btn btn-main" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<section class="block" id="visit">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Visit</p>
+      <h2>[[Business Name]]</h2>
+      <p>[[1 Main St, Town, ST 00000]]<br>
+      <a href="tel:[[+10000000000]]">[[(000) 000-0000]]</a><br>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=[[1+Main+St+Town+ST]]">Get directions</a></p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <p>[[Only hours the owner has confirmed.]]</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>&copy; 2026 [[Business Name]]</p>
+  <!-- Honesty line: say plainly which visuals are AI-made, and label a fictional business as a demonstration. -->
+  <p class="disclaimer">[[Animated scenes on this site were made with AI from the business's own photos.]]</p>
+</footer>
+
+<script src="js/films.js" defer></script>
+<script src="js/scroll-film.js" defer></script>
+</body>
+</html>

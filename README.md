@@ -26,6 +26,15 @@ Made by the team behind [Zarla Engine](https://www.zarla.com/engine?utm_source=g
 
 You need two connectors in Claude: Zarla Engine, and Higgsfield for the films (or bring films you already have). Claude's Free plan allows one custom connector, and this skill uses two. Claude checks all of this at the start and tells you how to fix anything missing.
 
+### Nano Banana 3D website
+
+![The first screen of an example product page for a made-up cycling helmet brand: a black carbon helmet in front of the brand name in huge letters](assets/nano-banana-3d-website.jpg)
+<sub>APEX AERO, an example page for a made-up helmet brand. The helmet comes apart into its layers as you scroll.</sub>
+
+[`nano-banana-3d-website`](skills/nano-banana-3d-website/SKILL.md) builds a 3D scroll page for one product. You make five product pictures and a short teardown clip in Google's Gemini with the prompts the skill gives you. Claude cuts the clip into see-through frames and builds a page where the product comes apart as the visitor scrolls, with the brand name behind it. The exact prompts from the helmet build are included.
+
+You need a Gemini account that can make images and video, and Python and ffmpeg where Claude runs, for the frame-cutting tool. With the Zarla Engine connector, Claude puts the page on a private preview link and the pre-order form's enquiries reach you. Any other static host works too.
+
 ### Local service website with a drone hero
 
 ![The first screen of an example website for a made-up roofing company: an aerial view of a house with a new roof, a headline and a free inspection form](assets/local-service-website-drone-hero.jpg)
@@ -76,6 +85,7 @@ Each skill is one folder with a plain `SKILL.md` inside, in the open [Agent Skil
 Start a new chat and ask in your own words.
 
 - "Use the Zarla 3D Site Builder skill. Build a 3D scroll website for [business], a [what they do] in [town]. The main search is "[what customers type]"."
+- "Use the Nano Banana 3D website skill. Build a 3D scroll page for [product], by [brand]. It should come apart into [3 or 4 parts]."
 - "Build a website for my roofing company in [town]. Start with the competitor research."
 - "Design a website for an interior design studio in Denver. Quiet and editorial."
 - "Here are 12 photos of my florist shop. Show me a home page mock-up first."
@@ -96,6 +106,6 @@ Build your site in Claude. Put it live on Zarla.
 
 [MIT](LICENSE): use the skills, change them and share them, in personal and client work. The Zarla name and logo are not part of the licence.
 
-Claude is a trademark of Anthropic. This repository is made by Zarla and is not affiliated with or endorsed by Anthropic or Higgsfield.
+Claude is a trademark of Anthropic. This repository is made by Zarla and is not affiliated with or endorsed by Anthropic, Google or Higgsfield.
 
 Questions: hello@zarla.com

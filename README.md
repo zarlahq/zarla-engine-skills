@@ -44,6 +44,15 @@ You need a Gemini account that can make images and video, and Python and ffmpeg 
 
 It works best with the Zarla Engine connector, which gives Claude search data for the research and the private preview link. Without it, Claude researches in a browser and hands you the files.
 
+### Website SEO toolkit
+
+![A sample report with made-up numbers: a dark title block that reads "15 links. Go after 4." above a list of websites to go for](assets/website-seo-toolkit.jpg)
+<sub>A sample report with made-up numbers. The skill can make one like it for each step, big enough to read on a phone.</sub>
+
+[`website-seo-toolkit`](skills/website-seo-toolkit/SKILL.md) runs a search (SEO) check-up for a business website that is on Zarla Engine, in an order where each step builds on the one before. It finds what customers search for, picks one service, and shows who is above you for it, how your links compare, which links are worth going after, who ChatGPT and Google's AI name, and where to be listed. Then it compares your page with the pages above it, asks for the owner's facts, and shows an improved page as a mock-up. It also finds services with no page yet and runs a technical audit.
+
+You need the Zarla Engine connector, with the site on Zarla: the search numbers come from it, and changes go to a private preview first. Nothing on the site changes until you say yes, and only you can put it live. The skill reports real numbers and never promises a ranking. Its page checks need Python where Claude runs.
+
 ### Editorial luxury website
 
 ![The first screen of an example website for a made-up interior designer: a bright living room with a curved sofa and an open stair](assets/editorial-luxury-website.jpg)
@@ -87,10 +96,11 @@ Start a new chat and ask in your own words.
 - "Use the Zarla 3D Site Builder skill. Build a 3D scroll website for [business], a [what they do] in [town]. The main search is "[what customers type]"."
 - "Use the Nano Banana 3D website skill. Build a 3D scroll page for [product], by [brand]. It should come apart into [3 or 4 parts]."
 - "Build a website for my roofing company in [town]. Start with the competitor research."
+- "My [trade] website is on Zarla Engine and needs to start showing up on Google. Use the Website SEO toolkit skill: what do people in [town] search for when they need a [trade]?"
 - "Design a website for an interior design studio in Denver. Quiet and editorial."
 - "Here are 12 photos of my florist shop. Show me a home page mock-up first."
 
-Claude shows you mock-ups first and builds the rest once you say yes.
+Claude shows you mock-ups first, and builds or changes the rest once you say yes.
 
 ## Put it live with Zarla Engine
 
@@ -106,6 +116,8 @@ Build your site in Claude. Put it live on Zarla.
 
 [MIT](LICENSE): use the skills, change them and share them, in personal and client work. The Zarla name and logo are not part of the licence.
 
-Claude is a trademark of Anthropic. This repository is made by Zarla and is not affiliated with or endorsed by Anthropic, Google or Higgsfield.
+Claude is a trademark of Anthropic. ChatGPT is a trademark of OpenAI. This repository is made by Zarla and is not affiliated with or endorsed by Anthropic, Google, OpenAI or Higgsfield.
+
+The Website SEO toolkit includes the Inter and Barlow Condensed fonts for its reports. They stay under the SIL Open Font License, and their licence files sit beside them in the skill.
 
 Questions: hello@zarla.com

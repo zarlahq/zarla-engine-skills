@@ -53,6 +53,15 @@ It works best with the Zarla Engine connector, which gives Claude search data fo
 
 You need the Zarla Engine connector, with the site on Zarla: the search numbers come from it, and changes go to a private preview first. Nothing on the site changes until you say yes, and only you can put it live. The skill reports real numbers and never promises a ranking. Its page checks need Python where Claude runs.
 
+### Zarla Engine designer walkthrough
+
+![A home page mock-up for a landscape design business under a yellow MOCKUP bar that reads 1 of 3, with a numbered comment pin on a button and a comment box open](assets/zarla-engine-designer-walkthrough.jpg)
+<sub>What your client sees on the mock-up link: three options to flip through, and a comment being pinned on a button.</sub>
+
+[`zarla-engine-designer-walkthrough`](skills/zarla-engine-designer-walkthrough/SKILL.md) walks a web designer through one of their own client projects in a Claude chat, one step at a time. Claude reads the client's brief and photos, turns your Figma files, screenshots or websites you like into two or three home page mock-ups, and puts them on one link for you to send. Anyone who has the link can open it with no account, pin comments on the page, send photos and choose one. Claude reads the feedback back, makes the changes you agree to, and sends the next round to the same link for approval. Then it builds the finished site with a working contact form, and gets the handover ready so your client has their own login.
+
+You need the Zarla Engine connector, and the Figma connector only for Figma links. Free to test, build, and preview. You only pay if a site goes live. Nothing reaches your client's link until you say so, and only a signed-in person can send the invite or put the site live. Its page checker needs Python where Claude runs.
+
 ### Editorial luxury website
 
 ![The first screen of an example website for a made-up interior designer: a bright living room with a curved sofa and an open stair](assets/editorial-luxury-website.jpg)
@@ -97,6 +106,7 @@ Start a new chat and ask in your own words.
 - "Use the Nano Banana 3D website skill. Build a 3D scroll page for [product], by [brand]. It should come apart into [3 or 4 parts]."
 - "Build a website for my roofing company in [town]. Start with the competitor research."
 - "My [trade] website is on Zarla Engine and needs to start showing up on Google. Use the Website SEO toolkit skill: what do people in [town] search for when they need a [trade]?"
+- "I'm a web designer with a new client. Use the Zarla Engine designer walkthrough skill to take me from their brief to mock-ups I can send them."
 - "Design a website for an interior design studio in Denver. Quiet and editorial."
 - "Here are 12 photos of my florist shop. Show me a home page mock-up first."
 
@@ -116,7 +126,7 @@ Build your site in Claude. Put it live on Zarla.
 
 [MIT](LICENSE): use the skills, change them and share them, in personal and client work. The Zarla name and logo are not part of the licence.
 
-Claude is a trademark of Anthropic. ChatGPT is a trademark of OpenAI. This repository is made by Zarla and is not affiliated with or endorsed by Anthropic, Google, OpenAI or Higgsfield.
+Claude is a trademark of Anthropic. ChatGPT is a trademark of OpenAI. Figma is a trademark of Figma, Inc. This repository is made by Zarla and is not affiliated with or endorsed by Anthropic, Figma, Google, OpenAI or Higgsfield.
 
 The Website SEO toolkit includes the Inter and Barlow Condensed fonts for its reports. They stay under the SIL Open Font License, and their licence files sit beside them in the skill.
 
